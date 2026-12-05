@@ -800,7 +800,7 @@
       <div class="sec-head">
         <div>
           <h2>Administration <em>du magasin</em></h2>
-          <p>Commandes, produits, promos et comptes — réservé au propriétaire et aux admins qu'il autorise. La propriété du site est verrouillée à un seul compte désigné : lui seul peut la réclamer.</p>
+          <p>Commandes, produits, promos et comptes — réservé au fondateur du site et aux admins qu'il autorise. Le rôle de fondateur du site est verrouillé à un seul compte désigné : lui seul peut le réclamer.</p>
         </div>
       </div>
       <div id="adminRoot"></div>
@@ -1528,7 +1528,7 @@ function renderAccountArea(){
     var isAdm = (typeof canAccessAdmin === "function" && canAccessAdmin(u));
     area.innerHTML =
       '<div class="mnav-user"><span class="avatar" aria-hidden="true">' + u.name.charAt(0).toUpperCase() + '</span>' +
-      '<div><strong>' + u.name + '</strong><span>' + u.email + (isAdm ? ' · ' + (isOwner(u) ? 'Propriétaire' : 'Admin') : '') + '</span></div></div>' +
+      '<div><strong>' + u.name + '</strong><span>' + u.email + (isAdm ? ' · ' + (isOwner(u) ? 'Fondateur du site' : 'Admin') : '') + '</span></div></div>' +
       '<button class="btn btn-dark" id="acctProfileBtn">Mon compte</button>' +
       (isAdm ? '<a class="btn btn-red" href="#admin" style="text-decoration:none">Administration</a>' : '') +
       '<button class="btn btn-ghost" id="acctLogoutBtn">Se déconnecter</button>';
@@ -1709,25 +1709,25 @@ function renderAdmin(){
   if (!owner){
     if (!isDesignatedOwner(u)){
       root.innerHTML = '<div class="admin-shell"><div class="admin-body">' +
-        '<div class="admin-note"><strong>Réclamation refusée.</strong><br />La propriété du site est verrouillée à un seul compte désigné. Ton compte (' + esc(u.email) + ') ne peut pas devenir propriétaire — ni ici, ni autrement.</div></div></div>';
+        '<div class="admin-note"><strong>Réclamation refusée.</strong><br />Le rôle de fondateur du site est verrouillé à un seul compte désigné. Ton compte (' + esc(u.email) + ') ne peut pas devenir fondateur du site — ni ici, ni autrement.</div></div></div>';
       return;
     }
     root.innerHTML = '<div class="admin-shell"><div class="admin-body">' +
-      '<div class="admin-note"><strong>Aucun propriétaire pour le moment.</strong><br />Tu es connecté comme <strong>' + esc(u.name) + '</strong> (' + esc(u.email) + '). Ce courriel est le compte désigné : réclame la propriété et ton compte devient l\'admin principal, avec tous les pouvoirs — commandes, produits, promos, comptes, création d\'admins et réglages. Aucun autre compte ne pourra jamais réclamer ce rôle.</div>' +
-      '<button class="btn btn-red" id="claimBtn">Réclamer la propriété avec mon compte</button>' +
+      '<div class="admin-note"><strong>Aucun fondateur du site pour le moment.</strong><br />Tu es connecté comme <strong>' + esc(u.name) + '</strong> (' + esc(u.email) + '). Ce courriel est le compte désigné : réclame le rôle de fondateur du site et ton compte devient l\'admin principal, avec tous les pouvoirs — commandes, produits, promos, comptes, création d\'admins et réglages. Aucun autre compte ne pourra jamais réclamer ce rôle.</div>' +
+      '<button class="btn btn-red" id="claimBtn">Réclamer le rôle de fondateur du site</button>' +
       '<p class="acct-note" style="text-align:left">Après la réclamation, aucun autre compte ne pourra prendre ce rôle ni te retirer.</p></div></div>';
     document.getElementById("claimBtn").addEventListener("click", function(){
-      if (!isDesignatedOwner(u)){ toast("Réclamation refusée : la propriété est verrouillée au compte désigné."); renderAdmin(); return; }
+      if (!isDesignatedOwner(u)){ toast("Réclamation refusée : le rôle de fondateur du site est verrouillé au compte désigné."); renderAdmin(); return; }
       u.role = "owner"; u.perms = {orders:true, products:true, promos:true, accounts:true};
       saveAccounts(); renderAccountArea(); renderAdmin();
-      toast("Tu es maintenant propriétaire du magasin — bienvenue dans l'administration !");
+      toast("Tu es maintenant fondateur du site — bienvenue dans l'administration !");
     });
     return;
   }
   /* Client ordinaire */
   if (!isOwner(u) && !isAdminUser(u)){
     root.innerHTML = '<div class="admin-shell"><div class="admin-body">' +
-      '<div class="admin-note"><strong>Accès réservé à l\'administration.</strong><br />Ton compte (' + esc(u.email) + ') est un compte client. Le propriétaire du magasin existe déjà et peut te créer un compte admin avec des permissions précises s\'il le veut.</div>' +
+      '<div class="admin-note"><strong>Accès réservé à l\'administration.</strong><br />Ton compte (' + esc(u.email) + ') est un compte client. Le fondateur du site (admin principal) existe déjà et peut te créer un compte admin avec des permissions précises s\'il le veut.</div>' +
       '<a class="btn btn-dark" href="#boutique" style="text-decoration:none">Retour à la boutique</a></div></div>';
     return;
   }
@@ -1743,14 +1743,14 @@ function renderAdmin(){
   if (isOwner(u)) tabs.push({key:"admins", label:"Admins"});
   if (isOwner(u)) tabs.push({key:"reglages", label:"Réglages du magasin"});
   if (!tabs.length){
-    root.innerHTML = '<div class="admin-shell"><div class="admin-body"><div class="admin-note"><strong>Compte admin sans permission active.</strong><br />Le propriétaire ne t\'a donné aucune permission pour le moment. Demande-lui d\'en cocher dans l\'onglet Admins.</div></div></div>';
+    root.innerHTML = '<div class="admin-shell"><div class="admin-body"><div class="admin-note"><strong>Compte admin sans permission active.</strong><br />Le fondateur du site ne t\'a donné aucune permission pour le moment. Demande-lui d\'en cocher dans l\'onglet Admins.</div></div></div>';
     return;
   }
   var tabKeys = tabs.map(function(t){ return t.key; });
   if (tabKeys.indexOf(adminTab) === -1) adminTab = tabKeys[0];
   var html = '<div class="admin-shell">' +
     '<div class="admin-top"><div><strong>' + esc(u.name) + '</strong> <span style="color:var(--muted)">· ' + esc(u.email) + '</span></div>' +
-    '<span class="role-badge ' + (isOwner(u) ? "owner" : "admin") + '">' + (isOwner(u) ? "★ Propriétaire — tous les pouvoirs" : "Admin — permissions limitées") + '</span></div>' +
+    '<span class="role-badge ' + (isOwner(u) ? "owner" : "admin") + '">' + (isOwner(u) ? "★ Fondateur du site — tous les pouvoirs" : "Admin — permissions limitées") + '</span></div>' +
     '<div class="admin-body" style="padding-bottom:6px"><div class="admin-stats">' +
       '<div class="admin-stat"><div class="n">' + orders.length + '</div><div class="l">Commandes reçues</div></div>' +
       '<div class="admin-stat"><div class="n">' + money(revenue) + '</div><div class="l">Total des commandes</div></div>' +
@@ -1814,20 +1814,20 @@ function renderAdminAccounts(body, u){
   if (!isOwner(u)) list = list.filter(function(a){ return a.role !== "admin" && a.role !== "owner"; });
   if (!list.length){ body.innerHTML = '<div class="admin-empty">Aucun compte client à afficher.</div>'; return; }
   var rows = list.map(function(a){
-    var roleLabel = a.role === "owner" ? "Propriétaire" : (a.role === "admin" ? "Admin" : "Client");
+    var roleLabel = a.role === "owner" ? "Fondateur du site" : (a.role === "admin" ? "Admin" : "Client");
     var canDelete = isOwner(u) && a.role !== "owner";
     return '<tr><td><strong>' + esc(a.name) + '</strong></td><td>' + esc(a.email) + '</td><td>' + esc(a.phone||"—") + '</td><td><span class="role-badge ' + (a.role==="owner" ? "owner" : (a.role==="admin" ? "admin" : "")) + '">' + roleLabel + '</span></td>' +
       '<td>' + (a.role === "owner" ? '<span style="color:var(--muted);font-size:.88rem">Protégé — ne peut pas être retiré</span>' : (canDelete ? '<button class="btn btn-ghost btn-small" data-delacct="' + esc(a.email) + '">Supprimer</button>' : '<span style="color:var(--muted);font-size:.88rem">Lecture seule</span>')) + '</td></tr>';
   }).join("");
-  body.innerHTML = '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Nom</th><th>Courriel</th><th>Téléphone</th><th>Rôle</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' + (isOwner(u) ? '' : '<p style="color:var(--muted);font-size:.9rem">En tant qu\'admin, tu vois les clients seulement — les autres admins et le propriétaire ne sont pas gérés ici.</p>');
+  body.innerHTML = '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Nom</th><th>Courriel</th><th>Téléphone</th><th>Rôle</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' + (isOwner(u) ? '' : '<p style="color:var(--muted);font-size:.9rem">En tant qu\'admin, tu vois les clients seulement — les autres admins et le fondateur du site ne sont pas gérés ici.</p>');
   body.querySelectorAll("[data-delacct]").forEach(function(b){ b.addEventListener("click", function(){ var em = b.getAttribute("data-delacct"); if (accounts[em] && accounts[em].role !== "owner"){ delete accounts[em]; saveAccounts(); renderAdmin(); toast("Compte supprimé."); } }); });
 }
 function permCheckboxes(prefix, current){
   var html = '<div class="perm-grid">';
   PERMS.forEach(function(pm){ html += '<label class="perm-item"><input type="checkbox" data-perm="' + prefix + '-' + pm.key + '"' + (current && current[pm.key] ? " checked" : "") + ' /><span><strong>' + pm.label + '</strong><span>' + pm.desc + '</span></span></label>'; });
-  html += '<label class="perm-item perm-locked"><input type="checkbox" disabled /><span><strong>Gérer les autres admins — jamais</strong><span>Réservé au propriétaire seulement. Un admin ne peut pas créer, modifier ni supprimer un autre admin.</span></span></label>';
-  html += '<label class="perm-item perm-locked"><input type="checkbox" disabled /><span><strong>Retirer ou rétrograder le propriétaire — jamais</strong><span>Le compte propriétaire est protégé.</span></span></label>';
-  html += '<label class="perm-item perm-locked"><input type="checkbox" disabled /><span><strong>Réglages du magasin — jamais</strong><span>Seuil de livraison gratuite et infos du magasin : propriétaire seulement.</span></span></label>';
+  html += '<label class="perm-item perm-locked"><input type="checkbox" disabled /><span><strong>Gérer les autres admins — jamais</strong><span>Réservé au fondateur du site seulement. Un admin ne peut pas créer, modifier ni supprimer un autre admin.</span></span></label>';
+  html += '<label class="perm-item perm-locked"><input type="checkbox" disabled /><span><strong>Retirer ou rétrograder le fondateur du site — jamais</strong><span>Le compte du fondateur du site est protégé.</span></span></label>';
+  html += '<label class="perm-item perm-locked"><input type="checkbox" disabled /><span><strong>Réglages du magasin — jamais</strong><span>Seuil de livraison gratuite et infos du magasin : fondateur du site seulement.</span></span></label>';
   html += '</div>';
   return html;
 }
@@ -1839,7 +1839,7 @@ function readPerms(prefix, container){
 function renderAdminAdmins(body, u){
   var admins = Object.keys(accounts).map(function(e){ return accounts[e]; }).filter(function(a){ return a.role === "admin"; });
   var owner = ownerAccount();
-  var html = '<div class="admin-note"><strong>Propriétaire (admin principal) :</strong> ' + esc(owner ? owner.name : "") + ' (' + esc(owner ? owner.email : "") + ') — tous les pouvoirs, protégé : aucun admin ne peut le rétrograder, le supprimer ou changer les réglages du magasin.</div>';
+  var html = '<div class="admin-note"><strong>Fondateur du site (admin principal) :</strong> ' + esc(owner ? owner.name : "") + ' (' + esc(owner ? owner.email : "") + ') — tous les pouvoirs, protégé : aucun admin ne peut le rétrograder, le supprimer ou changer les réglages du magasin.</div>';
   if (admins.length){
     html += '<h3 style="margin:0 0 10px">Admins existants</h3>';
     admins.forEach(function(a, i){
@@ -1850,10 +1850,10 @@ function renderAdminAdmins(body, u){
   } else { html += '<p style="color:var(--muted)">Aucun deuxième admin pour le moment. Crée-en un ci-dessous et coche exactement ce qu\'il pourra faire.</p>'; }
   html += '<h3 style="margin:18px 0 6px">Créer un nouvel admin</h3><p style="color:var(--muted);margin-top:0">Il se connectera avec ce courriel et ce mot de passe. Coche seulement les permissions que tu veux lui donner — tout le reste lui sera refusé.</p>' +
     '<div class="acct-error" id="admError" role="alert"></div>' +
-    '<form id="newAdminForm"><div class="admin-form-grid">' +
-    '<div class="field"><label for="naName">Nom de l\'admin</label><input id="naName" placeholder="Ex. : Marie, employée" /></div>' +
-    '<div class="field"><label for="naEmail">Courriel</label><input id="naEmail" type="email" placeholder="admin@courriel.ca" /></div></div>' +
-    '<div class="field"><label for="naPass">Mot de passe (6 caractères minimum)</label><input id="naPass" type="password" placeholder="Mot de passe de l\'admin" /></div>' +
+    '<form id="newAdminForm" autocomplete="off"><div class="admin-form-grid">' +
+    '<div class="field"><label for="naName">Nom de l\'admin</label><input id="naName" autocomplete="off" placeholder="Ex. : Marie, employée" /></div>' +
+    '<div class="field"><label for="naEmail">Courriel</label><input id="naEmail" type="email" autocomplete="off" placeholder="Courriel du nouvel admin" /></div></div>' +
+    '<div class="field"><label for="naPass">Mot de passe (6 caractères minimum)</label><input id="naPass" type="password" autocomplete="new-password" placeholder="Mot de passe du nouvel admin" /></div>' +
     '<div style="font-family:Archivo;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-top:6px">Permissions accordées</div>' +
     '<div id="newAdminPerms">' + permCheckboxes("new", {orders:true}) + '</div>' +
     '<button class="btn btn-red" type="submit">Créer le compte admin</button></form>';
@@ -1869,6 +1869,7 @@ function renderAdminAdmins(body, u){
     var pass = document.getElementById("naPass").value;
     if (name.length < 2){ fail("Entre le nom de l'admin."); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ fail("Entre un courriel valide."); return; }
+    if (email === (u.email || "").toLowerCase() || email === OWNER_EMAIL){ fail("C'est ton propre courriel — entre celui du nouvel admin."); return; }
     if (pass.length < 6){ fail("Le mot de passe doit avoir au moins 6 caractères."); return; }
     if (accounts[email]){ fail("Un compte existe déjà avec ce courriel."); return; }
     var perms = readPerms("new", document.getElementById("newAdminPerms"));
@@ -1878,7 +1879,7 @@ function renderAdminAdmins(body, u){
   });
 }
 function renderAdminSettings(body, u){
-  body.innerHTML = '<div class="admin-note"><strong>Réglages réservés au propriétaire.</strong> Aucun admin secondaire ne voit cet onglet et ne peut changer ces valeurs.</div>' +
+  body.innerHTML = '<div class="admin-note"><strong>Réglages réservés au fondateur du site.</strong> Aucun admin secondaire ne voit cet onglet et ne peut changer ces valeurs.</div>' +
     '<form id="settingsForm"><div class="admin-form-grid">' +
     '<div class="field"><label for="setShip">Livraison gratuite dès ($)</label><input id="setShip" type="number" min="0" step="1" value="' + esc(storeSettings.freeShip) + '" /></div>' +
     '<div class="field"><label for="setPhone">Téléphone du magasin</label><input id="setPhone" value="' + esc(storeSettings.phone||"") + '" /></div></div>' +
