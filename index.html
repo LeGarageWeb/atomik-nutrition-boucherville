@@ -121,6 +121,20 @@
   .acct-note{font-size:.86rem;color:var(--muted);text-align:center;margin:12px 0 0}
   .acct-profile-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.98rem}
   .acct-profile-row span{color:var(--muted)}
+  .my-orders{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+  .my-orders h4{font-family:"Archivo";font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+  .my-order{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:var(--bg-2)}
+  .my-order.ongoing{background:var(--red-soft)}
+  .my-order-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+  .my-order-head strong{font-family:"Archivo";font-size:1rem}
+  .my-order-head .mo-date{display:block;font-size:.85rem;color:var(--muted);font-family:"Barlow",sans-serif}
+  .status-pill{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.04em;border-radius:99px;padding:3px 10px;background:var(--bg-3);color:var(--text);white-space:nowrap}
+  .status-pill.wait{background:var(--red);color:#fff}
+  .status-pill.ok{background:var(--green);color:#fff}
+  .my-order .mo-items{font-size:.93rem;margin:9px 0 4px;line-height:1.55}
+  .my-order .mo-meta{font-size:.9rem;color:var(--muted);margin-top:6px}
+  .my-order .mo-total{font-weight:800;font-family:"Archivo"}
+  .my-order .mo-refuse{margin-top:8px;font-size:.92rem;color:var(--red-dark)}
   .mobile-nav{display:none;position:absolute;top:100%;right:20px;width:min(320px,calc(100vw - 32px));max-height:min(72dvh,580px);overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 18px 34px rgba(18,18,22,.16);padding:6px 16px 16px;z-index:65}
   .mobile-nav a{display:block;padding:11px 4px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
   .mobile-nav a:last-child{border-bottom:0}
@@ -335,6 +349,14 @@
   .tot-row .free{color:var(--green);font-weight:700}
   .pickup-row{display:flex;gap:8px;margin:12px 0}
   .pickup-row select{flex:1;border:2px solid var(--line);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:.97rem;background:var(--paper);color:var(--text)}
+  .delivery-form{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px;background:var(--bg-2)}
+  .delivery-form .df-title{font-family:"Archivo";font-weight:800;font-size:.95rem;margin:0 0 10px}
+  .delivery-form .field{margin-bottom:10px}
+  .delivery-form .field:last-child{margin-bottom:0}
+  .delivery-form textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:1rem;background:var(--paper);color:var(--text);min-height:64px;resize:vertical}
+  .delivery-form textarea:focus{outline:none;border-color:var(--red)}
+  .df-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:560px){.df-grid{grid-template-columns:1fr}}
   .drawer-empty{text-align:center;color:var(--muted);padding:40px 10px}
   .order-done{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;font-size:.93rem;display:none}
   .order-done.show{display:block}
@@ -416,6 +438,16 @@
   .admin-empty{border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);background:var(--bg-2)}
   .order-items{font-size:.9rem;color:var(--muted);line-height:1.45}
   .status-sel{border:2px solid var(--line);border-radius:8px;padding:7px 9px;font-family:inherit;background:var(--paper);color:var(--text);font-weight:600}
+  .tab-badge{display:inline-block;background:var(--red);color:#fff;border-radius:99px;font-size:.78rem;font-weight:800;padding:1px 8px;margin-left:5px;vertical-align:1px}
+  .pending-pill{display:inline-block;background:var(--red);color:#fff;border-radius:99px;font-size:.8rem;font-weight:800;padding:3px 10px;margin-left:8px;vertical-align:4px;font-family:"Barlow",sans-serif;letter-spacing:.02em}
+  .order-pending-row td{background:var(--red-soft)}
+  .order-item-line{padding:3px 0}
+  .bo-badge{display:inline-block;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:2px 8px;margin-left:4px;white-space:nowrap}
+  .bo-btn{background:none;border:1.5px solid var(--line);border-radius:99px;font-size:.76rem;font-weight:700;padding:3px 10px;color:var(--muted);min-height:28px;white-space:nowrap}
+  .bo-btn:hover{border-color:var(--red);color:var(--red-dark)}
+  .bo-btn.on{border-color:var(--red);color:var(--red-dark);background:var(--red-soft)}
+  .refuse-input{width:100%;min-width:170px;border:2px solid var(--line);border-radius:8px;padding:7px 9px;font-family:inherit;font-size:.9rem;background:var(--paper);color:var(--text);margin-top:7px}
+  .refuse-input:focus{outline:none;border-color:var(--red)}
   .btn-small{padding:8px 13px;font-size:.9rem;border-radius:8px}
   @media (max-width:820px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-form-grid,.perm-grid{grid-template-columns:1fr}.admin-table thead{display:none}.admin-table td{display:block;border-bottom:0;padding:6px 14px}.admin-table tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}}
 
@@ -1014,6 +1046,7 @@ var FREE_SHIP = 99, SHIP_COST = 9.99;
 /* ================= État et utilitaires ================= */
 var cart = {}; /* clé "id|format|saveur" -> quantité */
 var fulfillMode = "cueillette-boucherville";
+var deliveryDraft = {street:"", city:"", postal:"", phone:"", notes:""}; /* brouillon du formulaire de livraison (en mémoire seulement) */
 var activeCat = "tous", searchTerm = "";
 var money = function(n){ return n.toFixed(2).replace(".", ",") + " $"; };
 function prod(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
@@ -1314,6 +1347,8 @@ function renderCart(){
   }
   var ship = (fulfillMode === "livraison" && sub < FREE_SHIP) ? SHIP_COST : 0;
   var total = sub + ship;
+  var curU = currentUser();
+  if (!deliveryDraft.phone && curU && curU.phone) deliveryDraft.phone = curU.phone;
   footEl.innerHTML =
     '<div class="tot-row"><span>Sous-total</span><span>' + money(sub) + '</span></div>' +
     '<div class="tot-row"><span>' + (fulfillMode === "livraison" ? "Livraison" : "Cueillette en magasin") + '</span>' + (ship===0 ? '<span class="free">Gratuite</span>' : '<span>' + money(ship) + '</span>') + '</div>' +
@@ -1322,6 +1357,14 @@ function renderCart(){
       '<option value="cueillette-boucherville">Cueillette — Boucherville (gratuite)</option>' +
       '<option value="cueillette-steustache">Cueillette — Saint-Eustache (gratuite)</option>' +
       '<option value="livraison">Livraison à domicile</option></select></div>' +
+    (fulfillMode === "livraison" ?
+    '<div class="delivery-form" id="deliveryForm"><p class="df-title">Où doit-on livrer ?</p>' +
+    '<div class="acct-error" id="deliveryError" role="alert"></div>' +
+    '<div class="field"><label for="dStreet">Adresse — numéro et rue</label><input id="dStreet" autocomplete="street-address" placeholder="Ex. : 123, rue des Pins" value="' + esc(deliveryDraft.street) + '" /></div>' +
+    '<div class="df-grid"><div class="field"><label for="dCity">Ville</label><input id="dCity" autocomplete="address-level2" placeholder="Ex. : Boucherville" value="' + esc(deliveryDraft.city) + '" /></div>' +
+    '<div class="field"><label for="dPostal">Code postal</label><input id="dPostal" autocomplete="postal-code" placeholder="Ex. : J4B 1A1" value="' + esc(deliveryDraft.postal) + '" /></div></div>' +
+    '<div class="field"><label for="dPhone">Téléphone</label><input id="dPhone" type="tel" autocomplete="tel" placeholder="Ex. : 450 555-1234" value="' + esc(deliveryDraft.phone) + '" /></div>' +
+    '<div class="field"><label for="dNotes">Notes de livraison (optionnel)</label><textarea id="dNotes" placeholder="Ex. : sonner deux fois, laisser à la porte…">' + esc(deliveryDraft.notes) + '</textarea></div></div>' : '') +
     '<button class="btn btn-red" style="width:100%" id="reserveBtn">Réserver ma commande</button>' +
     '<p style="font-size:.85rem;color:var(--muted);margin:10px 0 0;text-align:center">Cueillette : tu paies en magasin. Livraison : on te confirme les détails par téléphone avant l\'envoi.</p>' +
     '<div class="order-done" id="orderDone"><strong>Ta commande est prête à envoyer :</strong>' +
@@ -1331,10 +1374,39 @@ function renderCart(){
   var sel = document.getElementById("pickupStore");
   sel.value = fulfillMode;
   sel.addEventListener("change", function(){ fulfillMode = sel.value; renderCart(); });
+  [["dStreet","street"],["dCity","city"],["dPostal","postal"],["dPhone","phone"],["dNotes","notes"]].forEach(function(pair){
+    var dEl = document.getElementById(pair[0]);
+    if (dEl) dEl.addEventListener("input", function(){ deliveryDraft[pair[1]] = dEl.value; });
+  });
   document.getElementById("reserveBtn").addEventListener("click", function(){
     var mode = document.getElementById("pickupStore").value;
     var modeLabel = mode==="livraison" ? "Livraison à domicile" : (mode==="cueillette-steustache" ? "Cueillette — Saint-Eustache" : "Cueillette — Boucherville");
+    var deliveryInfo = null;
+    if (mode === "livraison"){
+      deliveryDraft = {
+        street: document.getElementById("dStreet").value.trim(),
+        city: document.getElementById("dCity").value.trim(),
+        postal: document.getElementById("dPostal").value.trim().toUpperCase(),
+        phone: document.getElementById("dPhone").value.trim(),
+        notes: document.getElementById("dNotes").value.trim()
+      };
+      var dErr = document.getElementById("deliveryError");
+      var dMsg = "";
+      if (!deliveryDraft.street) dMsg = "Entre ton adresse (numéro et rue) pour la livraison.";
+      else if (!deliveryDraft.city) dMsg = "Entre ta ville pour la livraison.";
+      else if (!/^[A-Z]\d[A-Z][ -]?\d[A-Z]\d$/.test(deliveryDraft.postal)) dMsg = "Entre un code postal valide (ex. : J4B 1A1).";
+      else if (deliveryDraft.phone.replace(/\D/g,"").length < 10) dMsg = "Entre un numéro de téléphone valide pour la livraison.";
+      if (dMsg){ dErr.textContent = dMsg; dErr.classList.add("show"); dErr.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+      deliveryInfo = {street:deliveryDraft.street, city:deliveryDraft.city, postal:deliveryDraft.postal, phone:deliveryDraft.phone, notes:deliveryDraft.notes};
+    }
     var lines = ["Commande — Atomik Nutrition", "Mode : " + modeLabel, "------------------------------"];
+    if (deliveryInfo){
+      lines.push("Adresse de livraison : " + deliveryInfo.street);
+      lines.push("Ville : " + deliveryInfo.city);
+      lines.push("Code postal : " + deliveryInfo.postal);
+      if (deliveryInfo.notes) lines.push("Notes de livraison : " + deliveryInfo.notes);
+      lines.push("------------------------------");
+    }
     var orderItems = [];
     for (var k2 in cart){
       var kp2 = keyParts(k2), p2 = prod(kp2.id); if (!p2) continue;
@@ -1348,7 +1420,7 @@ function renderCart(){
     lines.push("Total estimé : " + money(total));
     var u = currentUser();
     lines.push("Nom : " + (u ? u.name : ""));
-    lines.push("Téléphone : " + (u && u.phone ? u.phone : ""));
+    lines.push("Téléphone : " + (deliveryInfo ? deliveryInfo.phone : (u && u.phone ? u.phone : "")));
     /* Enregistrer la commande pour l'administration */
     try{
       var allOrders = storeGet(ORDERS_KEY) || [];
@@ -1357,9 +1429,10 @@ function renderCart(){
         date: new Date().toISOString(),
         customerName: u ? u.name : "Client invité (sans compte)",
         customerEmail: u ? u.email : "",
-        phone: (u && u.phone) ? u.phone : "",
+        phone: deliveryInfo ? deliveryInfo.phone : ((u && u.phone) ? u.phone : ""),
         mode: mode, modeLabel: modeLabel,
-        items: orderItems, subtotal: sub, shipping: ship, total: total, status: "Nouvelle"
+        delivery: deliveryInfo,
+        items: orderItems, subtotal: sub, shipping: ship, total: total, status: "En attente", refuseReason: ""
       };
       allOrders.unshift(newOrder);
       storeSet(ORDERS_KEY, allOrders);
@@ -1561,11 +1634,13 @@ function openAccount(mode){
         '<option value="cueillette-steustache">Cueillette — Saint-Eustache</option>' +
         '<option value="livraison">Livraison à domicile</option></select></div>' +
       '<button class="btn btn-dark" type="submit" style="width:100%">Enregistrer mes infos</button></form>' +
+      '<div class="my-orders" id="myOrders"></div>' +
       '<div style="display:grid;gap:9px;margin-top:12px">' +
       '<button class="btn btn-red" id="acctGoShop">Magasiner</button>' +
       '<button class="btn btn-ghost" id="acctLogoutBtn2">Se déconnecter</button></div>' +
       '<p class="acct-note">Ton compte est enregistré dans ce navigateur, sur cet appareil : tu retrouves ton panier et tes infos à chaque visite.</p>';
     document.getElementById("acctPickup").value = u.pickup || fulfillMode;
+    renderMyOrders(u);
     document.getElementById("acctInfoForm").addEventListener("submit", function(ev){
       ev.preventDefault();
       u.phone = document.getElementById("acctPhone").value.trim();
@@ -1666,6 +1741,43 @@ function applyPromos(){
 }
 applyProductOverrides(); applyPromos();
 function getOrders(){ return storeGet(ORDERS_KEY) || []; }
+var ORDER_STATUSES = ["En attente","Acceptée","En préparation","Prête","Terminée","Refusée"];
+function orderStatus(o){ if (!o.status || o.status === "Nouvelle") return "En attente"; if (o.status === "Annulée") return "Refusée"; return o.status; }
+function pendingOrderCount(list){ return list.filter(function(o){ return orderStatus(o) === "En attente"; }).length; }
+function renderMyOrders(u){
+  var el = document.getElementById("myOrders");
+  if (!el || !u) return;
+  var mine = getOrders().filter(function(o){ return o.customerEmail && o.customerEmail.toLowerCase() === String(u.email).toLowerCase(); });
+  mine.sort(function(a,b){ return String(b.date||"") < String(a.date||"") ? -1 : (String(b.date||"") > String(a.date||"") ? 1 : 0); });
+  var ongoing = mine.filter(function(o){ var s = orderStatus(o); return s !== "Terminée" && s !== "Refusée"; });
+  var finished = mine.filter(function(o){ var s = orderStatus(o); return s === "Terminée" || s === "Refusée"; });
+  var sorted = ongoing.concat(finished);
+  if (!sorted.length){
+    el.innerHTML = '<h4>Mes commandes</h4><p style="color:var(--muted);font-size:.94rem;margin:0">Aucune commande pour le moment. Quand tu réserves une commande avec le panier, elle apparaît ici avec son statut.</p>';
+    return;
+  }
+  el.innerHTML = '<h4>Mes commandes</h4>' + sorted.map(function(o){
+    var st = orderStatus(o);
+    var isOngoing = st !== "Terminée" && st !== "Refusée";
+    var pillCls = st === "En attente" ? " wait" : (st === "Prête" || st === "Terminée" ? " ok" : "");
+    var items = (o.items||[]).map(function(it){
+      var line = esc(it.qty) + " × " + esc(it.name) + " (" + esc(it.format) + (it.flavor ? ", " + esc(it.flavor) : "") + ") — " + money(it.total||0);
+      if (it.bo) line += ' <span class="bo-badge">BO — rupture de stock</span>';
+      return '<div>' + line + '</div>';
+    }).join("");
+    var meta = esc(o.modeLabel||o.mode||"");
+    if (o.delivery) meta += '<br />' + esc(o.delivery.street) + ', ' + esc(o.delivery.city) + ' — ' + esc(o.delivery.postal) + (o.delivery.notes ? '<br />Notes : ' + esc(o.delivery.notes) : '');
+    return '<div class="my-order' + (isOngoing ? " ongoing" : "") + '">' +
+      '<div class="my-order-head"><div><strong>' + esc(o.id) + '</strong><span class="mo-date">' + fmtDate(o.date) + '</span></div>' +
+      '<span class="status-pill' + pillCls + '">' + esc(st) + '</span></div>' +
+      '<div class="mo-items">' + items + '</div>' +
+      '<div class="mo-meta">' + meta + '</div>' +
+      '<div class="mo-total">Total : ' + money(o.total||0) + '</div>' +
+      (st === "Refusée" && o.refuseReason ? '<div class="mo-refuse"><strong>Raison du refus :</strong> ' + esc(o.refuseReason) + '</div>' : '') +
+      (st === "Prête" && o.mode !== "livraison" ? '<div class="mo-meta" style="color:var(--green);font-weight:700">Ta commande est prête — passe la chercher en magasin !</div>' : '') +
+      '</div>';
+  }).join("");
+}
 /* Propriété verrouillée : un seul courriel peut être propriétaire (admin principal). */
 var OWNER_EMAIL = "anthcloutier@gmail.com";
 function isDesignatedOwner(u){ return !!(u && (u.email || "").toLowerCase() === OWNER_EMAIL); }
@@ -1733,6 +1845,7 @@ function renderAdmin(){
   }
   /* Admin / propriétaire */
   var orders = getOrders();
+  var pendingCount = pendingOrderCount(orders);
   var revenue = orders.reduce(function(s,o){ return s + (o.total||0); }, 0);
   var acctCount = Object.keys(accounts).length;
   var tabs = [];
@@ -1752,12 +1865,12 @@ function renderAdmin(){
     '<div class="admin-top"><div><strong>' + esc(u.name) + '</strong> <span style="color:var(--muted)">· ' + esc(u.email) + '</span></div>' +
     '<span class="role-badge ' + (isOwner(u) ? "owner" : "admin") + '">' + (isOwner(u) ? "★ Fondateur du site — tous les pouvoirs" : "Admin — permissions limitées") + '</span></div>' +
     '<div class="admin-body" style="padding-bottom:6px"><div class="admin-stats">' +
-      '<div class="admin-stat"><div class="n">' + orders.length + '</div><div class="l">Commandes reçues</div></div>' +
+      '<div class="admin-stat"><div class="n">' + orders.length + (pendingCount ? '<span class="pending-pill">' + pendingCount + ' en attente</span>' : '') + '</div><div class="l">Commandes reçues</div></div>' +
       '<div class="admin-stat"><div class="n">' + money(revenue) + '</div><div class="l">Total des commandes</div></div>' +
       '<div class="admin-stat"><div class="n">' + acctCount + '</div><div class="l">Comptes enregistrés</div></div>' +
       '<div class="admin-stat"><div class="n">' + PRODUCTS.length + '</div><div class="l">Produits au catalogue</div></div>' +
     '</div></div>' +
-    '<div class="admin-tabs" role="tablist">' + tabs.map(function(t){ return '<button type="button" data-atab="' + t.key + '" class="' + (adminTab===t.key ? "active" : "") + '">' + t.label + '</button>'; }).join("") + '</div>' +
+    '<div class="admin-tabs" role="tablist">' + tabs.map(function(t){ return '<button type="button" data-atab="' + t.key + '" class="' + (adminTab===t.key ? "active" : "") + '">' + t.label + (t.key === "commandes" && pendingCount ? '<span class="tab-badge">' + pendingCount + '</span>' : '') + '</button>'; }).join("") + '</div>' +
     '<div class="admin-body" id="adminTabBody"></div></div>';
   root.innerHTML = html;
   root.querySelectorAll("[data-atab]").forEach(function(b){ b.addEventListener("click", function(){ adminTab = b.getAttribute("data-atab"); renderAdmin(); }); });
@@ -1772,17 +1885,28 @@ function renderAdmin(){
 function renderAdminOrders(body, u){
   var orders = getOrders();
   if (!orders.length){ body.innerHTML = '<div class="admin-empty"><strong>Aucune commande pour le moment.</strong><br />Chaque commande passée avec « Réserver ma commande » dans le panier apparaîtra ici automatiquement.</div>'; return; }
+  var pending = pendingOrderCount(orders);
   var rows = orders.map(function(o, idx){
-    var items = (o.items||[]).map(function(it){ return esc(it.qty) + " × " + esc(it.name) + " (" + esc(it.format) + (it.flavor ? ", " + esc(it.flavor) : "") + ") — " + money(it.total||0); }).join("<br />");
-    return '<tr><td><strong>' + esc(o.id) + '</strong><br /><span style="color:var(--muted);font-size:.88rem">' + fmtDate(o.date) + '</span></td>' +
+    var st = orderStatus(o);
+    var items = (o.items||[]).map(function(it, ii){
+      var line = esc(it.qty) + " × " + esc(it.name) + " (" + esc(it.format) + (it.flavor ? ", " + esc(it.flavor) : "") + ") — " + money(it.total||0);
+      if (it.bo) line += ' <span class="bo-badge">BO — rupture de stock</span>';
+      return '<div class="order-item-line">' + line + ' <button type="button" class="bo-btn' + (it.bo ? " on" : "") + '" data-obo="' + idx + ':' + ii + '">' + (it.bo ? "Retirer le BO" : "Marquer BO") + '</button></div>';
+    }).join("");
+    var statusCell = '<select class="status-sel" data-ostatus="' + idx + '" aria-label="Statut de la commande">' + ORDER_STATUSES.map(function(s){ return '<option value="' + s + '"' + (st===s ? " selected" : "") + '>' + s + '</option>'; }).join("") + '</select>' +
+      (st === "Refusée" ? '<input class="refuse-input" data-oreason="' + idx + '" placeholder="Raison du refus…" value="' + esc(o.refuseReason||"") + '" aria-label="Raison du refus" />' : '');
+    return '<tr' + (st === "En attente" ? ' class="order-pending-row"' : '') + '><td><strong>' + esc(o.id) + '</strong><br /><span style="color:var(--muted);font-size:.88rem">' + fmtDate(o.date) + '</span></td>' +
       '<td><strong>' + esc(o.customerName) + '</strong><br /><span style="color:var(--muted);font-size:.88rem">' + esc(o.customerEmail||"") + (o.phone ? "<br />" + esc(o.phone) : "") + '</span></td>' +
       '<td class="order-items">' + items + '</td>' +
-      '<td>' + esc(o.modeLabel||o.mode||"") + '</td>' +
+      '<td>' + esc(o.modeLabel||o.mode||"") + (o.delivery ? '<br /><span style="font-size:.88rem">' + esc(o.delivery.street) + '<br />' + esc(o.delivery.city) + ' — ' + esc(o.delivery.postal) + (o.delivery.notes ? '<br />Notes : ' + esc(o.delivery.notes) : '') + '</span>' : '') + '</td>' +
       '<td><strong>' + money(o.total||0) + '</strong></td>' +
-      '<td><select class="status-sel" data-ostatus="' + idx + '" aria-label="Statut de la commande">' + ["Nouvelle","En préparation","Prête","Terminée","Annulée"].map(function(s){ return '<option value="' + s + '"' + (o.status===s ? " selected" : "") + '>' + s + '</option>'; }).join("") + '</select></td></tr>';
+      '<td>' + statusCell + '</td></tr>';
   }).join("");
-  body.innerHTML = '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Commande</th><th>Client</th><th>Articles</th><th>Mode</th><th>Total</th><th>Statut</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-  body.querySelectorAll("[data-ostatus]").forEach(function(sel){ sel.addEventListener("change", function(){ var all = getOrders(); var i = +sel.getAttribute("data-ostatus"); if (all[i]){ all[i].status = sel.value; storeSet(ORDERS_KEY, all); toast("Statut mis à jour : " + sel.value); } }); });
+  body.innerHTML = (pending ? '<div class="admin-note"><strong>' + pending + ' commande' + (pending > 1 ? 's' : '') + ' en attente de traitement.</strong> Accepte-la, fais-la avancer avec le menu Statut, refuse-la avec une raison, ou marque un article BO s\'il est en rupture de stock — le reste de la commande continue quand même.</div>' : '') +
+    '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Commande</th><th>Client</th><th>Articles</th><th>Mode</th><th>Total</th><th>Statut</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  body.querySelectorAll("[data-ostatus]").forEach(function(sel){ sel.addEventListener("change", function(){ var all = getOrders(); var i = +sel.getAttribute("data-ostatus"); if (all[i]){ all[i].status = sel.value; if (sel.value !== "Refusée") all[i].refuseReason = all[i].refuseReason || ""; storeSet(ORDERS_KEY, all); toast("Statut mis à jour : " + sel.value); renderAdmin(); } }); });
+  body.querySelectorAll("[data-oreason]").forEach(function(inp){ inp.addEventListener("change", function(){ var all = getOrders(); var i = +inp.getAttribute("data-oreason"); if (all[i]){ all[i].refuseReason = inp.value.trim(); storeSet(ORDERS_KEY, all); toast("Raison du refus enregistrée."); } }); });
+  body.querySelectorAll("[data-obo]").forEach(function(btn){ btn.addEventListener("click", function(){ var parts = btn.getAttribute("data-obo").split(":"); var all = getOrders(); var o = all[+parts[0]]; if (o && o.items && o.items[+parts[1]]){ o.items[+parts[1]].bo = !o.items[+parts[1]].bo; storeSet(ORDERS_KEY, all); toast(o.items[+parts[1]].bo ? "Article marqué BO (rupture de stock)." : "BO retiré de l'article."); renderAdmin(); } }); });
 }
 function renderAdminProducts(body, u){
   var rows = PRODUCTS.map(function(p){
